@@ -1,0 +1,325 @@
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+
+.app-header {
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+  letter-spacing: -0.2px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--mono);
+}
+
+/* ---------- Filter bar ---------- */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+  margin-bottom: 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.filter-search {
+  flex: 1 1 220px;
+  padding: 7px 10px;
+  font: 13px var(--sans);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.filter-field select {
+  font: 13px var(--sans);
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+  text-transform: none;
+  letter-spacing: normal;
+  max-width: 220px;
+}
+
+.filter-clear {
+  font: 12px var(--sans);
+  padding: 7px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-clear:hover {
+  background: var(--accent-border);
+}
+
+/* ---------- Table ---------- */
+
+.company-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+.company-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+
+.company-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.company-table th.sortable:hover {
+  color: var(--text-h);
+}
+
+.sort-indicator {
+  color: var(--accent);
+}
+
+.company-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-table th:nth-child(1),
+.company-table td.col-name { width: 15%; }
+.company-table th:nth-child(2) { width: 15%; }
+.company-table th:nth-child(3) { width: 13%; }
+.company-table th:nth-child(4),
+.company-table td.col-funding { width: 20%; }
+.company-table th:nth-child(5),
+.company-table td.col-fit { width: 6%; text-align: center; }
+.company-table td.col-summary { white-space: normal; color: var(--text); }
+
+.company-row {
+  cursor: pointer;
+}
+
+.company-row:hover {
+  background: var(--bg-alt);
+}
+
+.col-name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.table-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* ---------- Badges ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  color: var(--text-h);
+}
+
+.badge-type,
+.badge-funding {
+  background: var(--bg-alt);
+  border-color: var(--border);
+}
+
+.badge-fit {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* categorical palette — fixed hue order, blue/aqua/yellow/green/violet */
+.badge-cat-ambient-documentation {
+  background: rgba(42, 120, 214, 0.12);
+  border-color: rgba(42, 120, 214, 0.4);
+}
+.badge-cat-clinical-decision-support {
+  background: rgba(27, 175, 122, 0.12);
+  border-color: rgba(27, 175, 122, 0.4);
+}
+.badge-cat-patient-access {
+  background: rgba(237, 161, 0, 0.14);
+  border-color: rgba(237, 161, 0, 0.45);
+}
+.badge-cat-revenue-cycle {
+  background: rgba(0, 131, 0, 0.12);
+  border-color: rgba(0, 131, 0, 0.4);
+}
+.badge-cat-infrastructure {
+  background: rgba(74, 58, 167, 0.13);
+  border-color: rgba(74, 58, 167, 0.45);
+}
+
+/* ---------- TODO marker ---------- */
+
+.todo-marker {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--todo);
+  background: var(--todo-bg);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+/* ---------- Detail panel ---------- */
+
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 100;
+}
+
+.detail-panel {
+  width: min(640px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  padding: 24px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.detail-header h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.detail-website {
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.detail-close {
+  font-size: 22px;
+  line-height: 1;
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 2px 8px;
+}
+
+.detail-close:hover {
+  color: var(--text-h);
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.detail-section {
+  margin-bottom: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-section h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.detail-row {
+  margin-bottom: 10px;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.detail-value {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-h);
+}
+
+@media (max-width: 720px) {
+  .company-table {
+    font-size: 12px;
+  }
+  .company-table td.col-summary,
+  .company-table th:nth-child(6) {
+    display: none;
+  }
+  .detail-panel {
+    width: 100%;
+  }
+}

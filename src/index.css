@@ -1,0 +1,66 @@
+:root {
+  --text: #3f3d45;
+  --text-h: #08060d;
+  --bg: #fdfdfc;
+  --bg-alt: #f4f3f0;
+  --border: #dcdbe0;
+  --code-bg: #f4f3ec;
+  --accent: #6a3bff;
+  --accent-bg: rgba(106, 59, 255, 0.08);
+  --accent-border: rgba(106, 59, 255, 0.4);
+  --todo: #b3541e;
+  --todo-bg: rgba(179, 84, 30, 0.1);
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Consolas, monospace;
+
+  font: 14px/1.45 var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #c7c5cf;
+    --text-h: #f3f4f6;
+    --bg: #131318;
+    --bg-alt: #1b1b22;
+    --border: #2e2e38;
+    --code-bg: #1f2028;
+    --accent: #a48bff;
+    --accent-bg: rgba(164, 139, 255, 0.12);
+    --accent-border: rgba(164, 139, 255, 0.4);
+    --todo: #e29a5e;
+    --todo-bg: rgba(226, 154, 94, 0.14);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1, h2, h3 {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  font-family: var(--mono);
+}
